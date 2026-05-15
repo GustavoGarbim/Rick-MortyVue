@@ -9,13 +9,13 @@ export const useCharacterStore = defineStore('character', () => {
   const totalPages = ref(0);
   const isLoading = ref(false);
   const error = ref<string | null>(null);
-  
+
   const isModalOpen = ref(false);
   const selectedCharacter = ref<Character | null>(null);
 
   const currentFilters = ref({ name: '', status: '', species: '', gender: '' });
 
-  const loadCharacters = async (page: number) => {
+  const loadCharacters = async (page: number) : Promise<void> => {
     isLoading.value = true;
     error.value = null;
 
@@ -24,7 +24,7 @@ export const useCharacterStore = defineStore('character', () => {
       characters.value = data.results;
       totalPages.value = data.info.pages;
       currentPage.value = page;
-    } catch (err) {
+    } catch {
       error.value = 'Nenhum personagem encontrado com estes filtros.';
       characters.value = [];
       totalPages.value = 0;
@@ -33,17 +33,17 @@ export const useCharacterStore = defineStore('character', () => {
     }
   };
 
-  const applyFilters = (filters: { name: string; status: string; species: string; gender: string }) => {
+  const applyFilters = (filters: { name: string; status: string; species: string; gender: string }) : void => {
     currentFilters.value = { ...filters };
     loadCharacters(1);
   };
 
-  const openModal = (character: Character) => {
+  const openModal = (character: Character) : void => {
     selectedCharacter.value = character;
     isModalOpen.value = true;
   };
 
-  const closeModal = () => {
+  const closeModal = () : void => {
     isModalOpen.value = false;
     selectedCharacter.value = null;
   };
@@ -56,6 +56,7 @@ export const useCharacterStore = defineStore('character', () => {
     error,
     isModalOpen,
     selectedCharacter,
+
     loadCharacters,
     applyFilters,
     openModal,

@@ -7,6 +7,7 @@ export const useCharacterStore = defineStore('character', () => {
   const characters = ref<Character[]>([]);
   const currentPage = ref(1);
   const totalPages = ref(0);
+  const totalCharacters = ref(0);
   const isLoading = ref(false);
   const error = ref<string | null>(null);
 
@@ -23,11 +24,13 @@ export const useCharacterStore = defineStore('character', () => {
       const data = await characterService.fetchCharacters(page, currentFilters.value);
       characters.value = data.results;
       totalPages.value = data.info.pages;
+      totalCharacters.value = data.info.count;
       currentPage.value = page;
     } catch {
       error.value = 'Nenhum personagem encontrado com estes filtros.';
       characters.value = [];
       totalPages.value = 0;
+      totalCharacters.value = 0;
     } finally {
       isLoading.value = false;
     }
@@ -52,6 +55,7 @@ export const useCharacterStore = defineStore('character', () => {
     characters,
     currentPage,
     totalPages,
+    totalCharacters,
     isLoading,
     error,
     isModalOpen,

@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    cursor: url('./img/MortyCursorSmall.png') 16 16, auto;
+  }
+
+  html,
+  body,
+  #app,
+  input,
+  textarea {
+    cursor: url('./img/MortyCursorSmall.png') 16 16, auto;
+  }
+
+  a,
+  button,
+  select,
+  summary,
+  [role='button'],
+  [type='button'],
+  [type='submit'],
+  [type='reset'],
+  .cursor-pointer,
+  .cursor-not-allowed,
+  [disabled] {
+    cursor: url('./img/RickCursorSmall.png') 16 16, pointer;
+  }
+}
